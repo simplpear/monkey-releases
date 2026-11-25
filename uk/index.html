@@ -6,7 +6,7 @@
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-DXGYQS69YM"></script>
     <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-DXGYQS69YM');</script>
     <title>MonKey — Автовиправлення розкладки, переклад та граматика для macOS</title>
-    <meta name="description" content="MonKey автоматично виправляє помилки розкладки клавіатури, перекладає текст, перевіряє граматику та виконує AI-дії — все з меню-бару. Безкоштовно для macOS.">
+    <meta name="description" content="MonKey автоматично виправляє помилки розкладки клавіатури, перекладає текст, перевіряє граматику та виконує AI-дії — все з меню-бару. Разова покупка, без підписки. AI працює на вашому Mac.">
 
     <!-- Canonical & Language Alternates -->
     <link rel="canonical" href="https://getmonkey.cc/uk/">
@@ -18,7 +18,7 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://getmonkey.cc/uk/">
     <meta property="og:title" content="MonKey — Автовиправлення розкладки, переклад та граматика для macOS">
-    <meta property="og:description" content="MonKey автоматично виправляє помилки розкладки клавіатури, перекладає текст, перевіряє граматику та виконує AI-дії — все з меню-бару. Безкоштовно для macOS.">
+    <meta property="og:description" content="MonKey автоматично виправляє помилки розкладки клавіатури, перекладає текст, перевіряє граматику та виконує AI-дії — все з меню-бару. Разова покупка, без підписки. AI працює на вашому Mac.">
     <meta property="og:image" content="https://getmonkey.cc/icon.png">
     <meta property="og:site_name" content="MonKey">
     <meta property="og:locale" content="uk_UA">
@@ -27,7 +27,7 @@
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="MonKey — Автовиправлення розкладки, переклад та граматика для macOS">
-    <meta name="twitter:description" content="MonKey автоматично виправляє помилки розкладки клавіатури, перекладає текст, перевіряє граматику та виконує AI-дії — все з меню-бару. Безкоштовно для macOS.">
+    <meta name="twitter:description" content="MonKey автоматично виправляє помилки розкладки клавіатури, перекладає текст, перевіряє граматику та виконує AI-дії — все з меню-бару. Разова покупка, без підписки. AI працює на вашому Mac.">
     <meta name="twitter:image" content="https://getmonkey.cc/icon.png">
 
     <!-- Additional SEO -->
@@ -53,34 +53,21 @@
         "name": "MonKey",
         "url": "https://getmonkey.cc/"
       },
-      "offers": [
-        {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "USD",
-          "name": "Безкоштовна версія",
-          "description": "Необмежене автовиправлення розкладки, 2 AI переклади/день, 2 AI перевірки граматики/день"
-        },
-        {
-          "@type": "Offer",
-          "price": "3.99",
-          "priceCurrency": "USD",
-          "name": "MonKey PRO",
-          "description": "Необмежений AI переклад, LanguageTool граматика, AI Wizard",
-          "priceSpecification": {
-            "@type": "UnitPriceSpecification",
-            "price": "3.99",
-            "priceCurrency": "USD",
-            "billingDuration": "P1M"
-          }
-        }
-      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "9.99",
+        "priceCurrency": "USD",
+        "name": "MonKey",
+        "description": "Безкоштовні 14 днів усіх функцій. Автовиправлення розкладки лишається безкоштовним; переклад, граматика й локальний AI Помічник — після покупки. Без підписки.",
+        "availability": "https://schema.org/InStock",
+        "url": "https://getmonkey.cc/"
+      },
       "featureList": [
         "Автовиправлення розкладки клавіатури",
-        "Переклад тексту (55+ мов)",
+        "Локальний переклад тексту",
         "Перевірка граматики та стилю",
         "AI Wizard — користувацькі AI-дії",
-        "100% офлайн у безкоштовній версії",
+        "Локальний AI, працює офлайн",
         "Нуль телеметрії"
       ]
     }
@@ -402,6 +389,10 @@
             color: #555;
             margin-top: 2px;
         }
+        /* Launch offer: to end it, delete every element with class "launch-only" (and the LAUNCH-PRICE comments) and set .price-now to $14.99 (also JSON-LD "price") */
+        .launch-only { color: #777; font-size: 20px; font-weight: 400; margin-right: 6px; }
+        .launch-badge { display: inline-block; font-size: 10px; font-weight: 600; color: #c77dff; background: rgba(133, 10, 161, 0.2); padding: 2px 7px; border-radius: 5px; margin-left: 6px; vertical-align: middle; letter-spacing: 0; }
+        .faq h3 { font-size: 15px; }
         .save-badge {
             display: inline-block;
             font-size: 10px;
@@ -672,7 +663,7 @@
         <div class="icon-flip">
             <div class="icon-flip-inner">
                 <img src="../icon.png" alt="MonKey" class="icon-flip-front">
-                <img src="../icon-pro.png" alt="MonKey PRO" class="icon-flip-back">
+                <img src="../icon-pro.png" alt="MonKey" class="icon-flip-back">
             </div>
         </div>
         <h1>Mon<span>Key</span></h1>
@@ -717,8 +708,8 @@
                 <div class="video-fade"></div>
             </div>
             <div class="feature-body">
-                <h3>Переклад <span class="free-badge">FREE</span><span class="pro-badge">PRO</span></h3>
-                <p>Перекладайте виділений текст між 55+ мовами з хмарним AI. Free: 2 переклади/день. PRO: необмежено. Без інтернету &mdash; автоматичний перехід на Apple переклад.</p>
+                <h3>Переклад <span class="pro-badge">ПОВНА</span></h3>
+                <p>Перекладайте виділений текст за допомогою AI, що працює на вашому Mac &mdash; текст не покидає пристрій, працює офлайн. У складі покупки після 14-денного пробного періоду.</p>
             </div>
         </div>
         <div class="feature feature-video">
@@ -729,8 +720,8 @@
                 <div class="video-fade"></div>
             </div>
             <div class="feature-body">
-                <h3>Граматика та стиль <span class="free-badge">FREE</span><span class="pro-badge">PRO</span></h3>
-                <p>Знаходьте граматичні, пунктуаційні та стилістичні помилки з LanguageTool + AI &mdash; у 3x точніше. Free: 2 перевірки/день. PRO: необмежено. Без інтернету &mdash; автоматичний перехід на перевірку macOS.</p>
+                <h3>Граматика та стиль <span class="pro-badge">ПОВНА</span></h3>
+                <p>Знаходьте граматичні, пунктуаційні та стилістичні помилки за допомогою AI, що працює на вашому Mac &mdash; приватно й офлайн. У складі покупки після 14-денного пробного періоду.</p>
             </div>
         </div>
         <div class="feature feature-video wide">
@@ -741,7 +732,7 @@
                 <div class="video-fade"></div>
             </div>
             <div class="feature-body">
-                <h3>AI Помічник <span class="pro-badge">PRO</span></h3>
+                <h3>AI Помічник <span class="pro-badge">ПОВНА</span></h3>
                 <p>Виділіть текст, натисніть Option+W — готово. 5 категорій інструментів:</p>
                 <ul style="color: #888; font-size: 14px; line-height: 1.8; padding-left: 18px; margin: 8px 0 0;">
                     <li><strong style="color: #ccc;">AI-дії</strong> — тон, спрощення, підсумок, розширення, власний промпт</li>
@@ -788,7 +779,7 @@
         <div class="feature">
             <div style="margin-bottom: 12px;"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#DB6614" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
             <h3>Приватність за замовчуванням</h3>
-            <p>Ваші натискання клавіш не покидають ваш Mac. Переклад і граматика використовують хмарний AI лише коли ви їх запускаєте &mdash; і надсилають тільки виділений текст. Немає інтернету? Автоматичний офлайн режим.</p>
+            <p>Ваші натискання клавіш не покидають ваш Mac, як і ваш текст. AI працює локально на вашому Mac, тож усе працює офлайн.</p>
         </div>
         <div class="feature">
             <div style="margin-bottom: 12px;"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#DB6614" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 18V5"/><path d="M15 13a4.17 4.17 0 0 1-3-4 4.17 4.17 0 0 1-3 4"/><path d="M17.598 6.5A3 3 0 1 0 12 5a3 3 0 1 0-5.598 1.5"/><path d="M17.997 5.125a4 4 0 0 1 2.526 5.77"/><path d="M18 18a4 4 0 0 0 2-7.464"/><path d="M19.967 17.483A4 4 0 1 1 12 18a4 4 0 1 1-7.967-.517"/><path d="M6 18a4 4 0 0 1-2-7.464"/><path d="M6.003 5.125a4 4 0 0 0-2.526 5.77"/></svg></div>
@@ -799,50 +790,61 @@
 
     <!-- Pricing -->
     <div class="section-title">
-        <h2>Прості тарифи</h2>
-        <p>Базові функції безкоштовні назавжди. Для AI-магії — підписка.</p>
+        <h2>Разова покупка</h2>
+        <p>Без підписки. 14 днів усе безкоштовно.</p>
     </div>
 
-    <div class="pricing">
-        <div class="plan plan-free">
-            <div class="plan-header">
-                <img src="../Site_freetir.png" alt="MonKey Free" class="plan-mascot">
-                <div class="plan-header-text">
-                    <h3>Безкоштовно</h3>
-                    <div class="price">$0</div>
-                    <div class="price-note">назавжди</div>
-                </div>
-            </div>
-            <div class="plan-divider"></div>
-            <ul>
-                <li>Необмежене автовиправлення розкладки</li>
-                <li>2 AI переклади/день (та сама якість як PRO)</li>
-                <li>2 AI перевірки граматики/день (та сама якість як PRO)</li>
-                <li>Користувацькі хоткеї</li>
-                <li>6 мов інтерфейсу</li>
-                <li>Офлайн резерв &mdash; без акаунту</li>
-            </ul>
-        </div>
+    <div class="pricing" style="grid-template-columns: 1fr; max-width: 420px;">
         <div class="plan plan-pro">
             <div class="plan-header">
-                <img src="../Site_premiumtir.png" alt="MonKey PRO" class="plan-mascot">
+                <img src="../Site_premiumtir.png" alt="MonKey" class="plan-mascot">
                 <div class="plan-header-text">
-                    <h3 style="color:#c77dff;">MonKey PRO</h3>
-                    <div class="price" style="color:#c77dff;">$3.99<span style="font-size:14px;font-weight:400;color:#777;">/міс</span></div>
-                    <div class="price-note">$39.99/рік <span class="save-badge">-17%</span></div>
-                    <div class="price-note">$59.99/2 роки <span class="save-badge">-37%</span></div>
+                    <h3 style="color:#c77dff;">MonKey</h3>
+                    <div class="price" style="color:#c77dff;"><!-- LAUNCH-PRICE:START --><s class="launch-only">$14.99</s><!-- LAUNCH-PRICE:END --><span class="price-now">$9.99</span><span class="launch-badge launch-only">Стартова ціна</span></div>
+                    <div class="price-note">разова покупка &middot; Mac App Store</div>
                 </div>
             </div>
             <div class="plan-divider"></div>
             <ul>
-                <li>Все з безкоштовної версії</li>
-                <li>Необмежений AI переклад (55+ мов)</li>
-                <li>Необмежена AI граматика &amp; стиль (3x точніше)</li>
-                <li>AI Помічник — власні дії з текстом</li>
-                <li>Контекстні AI-виправлення</li>
-                <li>Швидкість відповіді (&lt; 2с)</li>
-                <li>Скасування в будь-який час</li>
+                <li>14 днів безкоштовно &mdash; усі функції</li>
+                <li>Автовиправлення розкладки та конвертація виділеного тексту лишаються безкоштовними й після пробного періоду</li>
+                <li>Переклад, граматика та AI Помічник &mdash; у складі покупки</li>
+                <li>AI працює на вашому Mac &mdash; текст не покидає пристрій, працює офлайн</li>
+                <li>Без підписки, без денних лімітів</li>
+                <li>Покупка покриває MonKey та його оновлення; наступна велика версія може бути окремою покупкою</li>
+                <li>Колишні підписники отримують повну версію без доплати</li>
             </ul>
+        </div>
+    </div>
+
+    <div class="section-title">
+        <h2>Питання</h2>
+    </div>
+
+    <div class="features faq" style="padding-top: 0;">
+        <div class="feature">
+            <h3>Чи є підписка?</h3>
+            <p>Ні. MonKey &mdash; це одна покупка в Mac App Store, без регулярних платежів.</p>
+        </div>
+        <div class="feature">
+            <h3>Що буде після 14 днів?</h3>
+            <p>Автовиправлення розкладки та конвертація виділеного тексту працюють безкоштовно. Переклад, граматика й AI Помічник потребують покупки. Денних лімітів немає.</p>
+        </div>
+        <div class="feature">
+            <h3>Чи покидає мій текст Mac?</h3>
+            <p>Ні. AI працює локально на вашому Mac. Єдиний мережевий запит MonKey &mdash; баг-репорт, і лише якщо ви самі його надішлете.</p>
+        </div>
+        <div class="feature">
+            <h3>Я був підписником. Платити ще раз?</h3>
+            <p>Ні. Колишні підписники отримують повну версію без доплати.</p>
+        </div>
+        <div class="feature">
+            <h3>Чи увійдуть майбутні версії?</h3>
+            <p>Покупка покриває MonKey та його оновлення. Наступна велика версія може пропонуватися як окрема покупка.</p>
+        </div>
+        <div class="feature">
+            <h3>Як повернути кошти?</h3>
+            <p>Покупками займається Apple. Запросіть повернення на <a href="https://reportaproblem.apple.com" style="color:#DB6614;">reportaproblem.apple.com</a>.</p>
         </div>
     </div>
 
@@ -864,8 +866,8 @@
                 <div class="trust-item">
                     <span class="trust-check"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span>
                     <div>
-                        <h4>Офлайн резерв вбудовано</h4>
-                        <p>Немає інтернету? MonKey автоматично перемикається на Apple переклад та перевірку macOS на пристрої. Ваша робота ніколи не зупиняється.</p>
+                        <h4>AI працює на вашому Mac</h4>
+                        <p>Переклад, граматика й AI Помічник працюють локально. Інтернет не потрібен, робота ніколи не зупиняється.</p>
                     </div>
                 </div>
                 <div class="trust-item">
@@ -878,8 +880,8 @@
                 <div class="trust-item">
                     <span class="trust-check"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span>
                     <div>
-                        <h4>Хмара за запитом</h4>
-                        <p>AI-функції надсилають лише текст, який ви явно виділяєте. Жодного фонового збору даних.</p>
+                        <h4>Текст лишається на пристрої</h4>
+                        <p>Єдиний мережевий запит MonKey &mdash; баг-репорт, і лише якщо ви самі його надішлете. Жодного фонового збору даних.</p>
                     </div>
                 </div>
                 <div class="trust-item">
@@ -899,7 +901,7 @@
             </div>
 
             <div class="trust-badges">
-                <img src="https://img.shields.io/badge/Free_Tier-100%25_Offline-blue" alt="100% Offline">
+                <img src="https://img.shields.io/badge/AI-Локально-blue" alt="Локальний AI">
                 <img src="https://img.shields.io/badge/Telemetry-None-4ade80?style=flat" alt="No Telemetry">
                 <img src="https://img.shields.io/badge/Keylogging-None-4ade80?style=flat" alt="No Keylogging">
                 <img src="https://img.shields.io/badge/App_Store-Reviewed-4ade80?logo=apple&style=flat" alt="App Store Reviewed">

@@ -6,7 +6,7 @@
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-DXGYQS69YM"></script>
     <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-DXGYQS69YM');</script>
     <title>Безпека — MonKey</title>
-    <meta name="description" content="Безпека MonKey. Нуль телеметрії, без логування натискань, ізольований додаток App Store. Хмарний AI лише за явним запитом, офлайн резерв вбудовано.">
+    <meta name="description" content="Безпека MonKey. Нуль телеметрії, без логування натискань, ізольований додаток App Store. AI працює локально на вашому Mac, текст не покидає пристрій.">
     <link rel="canonical" href="https://getmonkey.cc/uk/security.html">
     <meta name="robots" content="index, follow">
     <style>
@@ -65,7 +65,7 @@
 
         <div class="badge-row">
             <img src="https://img.shields.io/badge/App_Store-Sandboxed-blue?logo=apple" alt="App Store: Sandboxed">
-            <img src="https://img.shields.io/badge/Offline_Fallback-Built_In-blue" alt="Офлайн резерв: вбудовано">
+            <img src="https://img.shields.io/badge/On--Device_AI-Local-blue" alt="Локальний AI">
             <img src="https://img.shields.io/badge/Telemetry-None-brightgreen" alt="Без телеметрії">
             <img src="https://img.shields.io/badge/Keylogging-None-brightgreen" alt="Без логування">
         </div>
@@ -74,7 +74,7 @@
         <p>MonKey розповсюджується виключно через <strong>Mac App Store</strong>. Кожна версія перевіряється Apple перед випуском. Додаток працює в ізольованому середовищі Apple з лише двома правами:</p>
         <ul>
             <li><strong>App Sandbox</strong> — обмежує доступ до файлів та системи контейнером додатку</li>
-            <li><strong>Network Client</strong> — дозволяє вихідні HTTPS-з'єднання (використовується для перекладу, граматики та AI Помічника коли ви їх запускаєте)</li>
+            <li><strong>Network Client</strong> — дозволяє вихідні HTTPS-з'єднання (використовується лише для надсилання баг-репорту, який ви вирішили відправити)</li>
         </ul>
         <p>Без повного доступу до диска, без доступу до файлової системи поза sandbox, без фонових демонів.</p>
 
@@ -106,11 +106,11 @@
         <table>
             <tr><th>Функція</th><th>Мережева активність</th></tr>
             <tr><td>Виправлення розкладки</td><td><strong>Нуль</strong> мережевих з'єднань. Вся обробка відбувається локально на вашому Mac.</td></tr>
-            <tr><td>Переклад і граматика</td><td>HTTPS-запити <strong>лише</strong> коли ви явно їх запускаєте (Free: 2/день, PRO: необмежено). Без інтернету — автоматичний офлайн перехід на Apple Translation та перевірку macOS.</td></tr>
-            <tr><td>AI Помічник</td><td>HTTPS-запити при запуску (лише PRO). Без фонового трафіку.</td></tr>
+            <tr><td>Переклад, граматика та AI Помічник</td><td><strong>Нуль</strong> мережевих з'єднань. AI працює локально на вашому Mac і не потребує інтернету.</td></tr>
+            <tr><td>Баг-репорт</td><td>Один HTTPS-запит, <strong>лише</strong> коли ви самі вирішили надіслати звіт. Натискання клавіш і виділений текст не включаються.</td></tr>
         </table>
 
-        <p>Жодні дані ніколи не надсилаються у фоновому режимі. Натискання клавіш та текст не передаються, поки ви явно не запустите переклад, перевірку граматики або AI Помічник на виділеному тексті.</p>
+        <p>Жодні дані ніколи не надсилаються у фоновому режимі. Ваші натискання клавіш і виділений текст ніколи не покидають ваш Mac.</p>
 
         <h2>Потік даних</h2>
         <table>
@@ -118,8 +118,8 @@
             <tr><td>Натискання клавіш</td><td>Тільки буфер у пам'яті</td><td>Ні — ніколи не записуються на диск</td></tr>
             <tr><td>Вивчені виправлення</td><td>Контейнер sandbox додатку</td><td>Так — тільки на вашому Mac</td></tr>
             <tr><td>Налаштування</td><td>Контейнер sandbox додатку</td><td>Так — тільки на вашому Mac</td></tr>
-            <tr><td>Виділений текст</td><td>AI-сервіс через HTTPS</td><td>Ні — обробляється і видаляється</td></tr>
-            <tr><td>Статус підписки</td><td>Apple (App Store)</td><td>Керується Apple — ми не зберігаємо платіжні дані</td></tr>
+            <tr><td>Виділений текст</td><td>Обробляється локально AI на пристрої</td><td>Ні — ніколи не покидає ваш Mac</td></tr>
+            <tr><td>Статус покупки</td><td>Apple (App Store)</td><td>Керується Apple — ми не зберігаємо платіжні дані</td></tr>
         </table>
 
         <h2>Перевірте самостійно</h2>
@@ -127,7 +127,7 @@
 
         <div class="verify-card">
             <h4>1. Монітор мережі — Little Snitch або Lulu</h4>
-            <p>Встановіть <a href="https://objective-see.org/products/lulu.html">Lulu</a> (безкоштовний, від Objective-See) або <a href="https://obdev.at/products/littlesnitch/">Little Snitch</a> для моніторингу всіх мережевих з'єднань. Виправлення розкладки не створює <strong>жодних</strong> вихідних з'єднань.</p>
+            <p>Встановіть <a href="https://objective-see.org/products/lulu.html">Lulu</a> (безкоштовний, від Objective-See) або <a href="https://obdev.at/products/littlesnitch/">Little Snitch</a> для моніторингу всіх мережевих з'єднань. Під час звичайної роботи MonKey не створює <strong>жодних</strong> вихідних з'єднань; єдиний виняток — баг-репорт, який ви самі вирішили надіслати.</p>
         </div>
 
         <div class="verify-card">
@@ -146,14 +146,14 @@
         </div>
 
         <h2>Технологія</h2>
-        <p>MonKey використовує стандартні API macOS для моніторингу клавіатури, розпізнавання мови та обробки тексту — ті ж API, що й інші легітимні інструменти клавіатури та тексту як Karabiner-Elements, TextExpander, Grammarly та PopClip. Виправлення розкладки використовує тільки вбудовані фреймворки Apple. Хмарні функції підключаються до AI-сервісів через HTTPS коли ви їх явно запускаєте.</p>
+        <p>MonKey використовує стандартні API macOS для моніторингу клавіатури, розпізнавання мови та обробки тексту — ті ж API, що й інші легітимні інструменти клавіатури та тексту як Karabiner-Elements, TextExpander, Grammarly та PopClip. Виправлення розкладки використовує тільки вбудовані фреймворки Apple. Переклад, граматика та AI Помічник працюють на локальних AI-моделях на вашому Mac.</p>
 
         <h2>Локальне зберігання даних</h2>
         <p>Всі дані додатку зберігаються в контейнері sandbox MonKey:</p>
         <ul>
             <li><code>~/Library/Containers/com.pearproduction.MonKey/Data/Library/Application Support/</code></li>
         </ul>
-        <p>Нічого не синхронізується з хмарою. Видалення додатку з App Store автоматично видаляє всі ізольовані дані.</p>
+        <p>Нічого не синхронізується з іншими сервісами. Видалення додатку з App Store автоматично видаляє всі ізольовані дані.</p>
 
         <h2>Повідомити про вразливість</h2>
         <p>Якщо ви виявили проблему безпеки, будь ласка, повідомте відповідально:</p>

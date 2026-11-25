@@ -6,7 +6,7 @@
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-DXGYQS69YM"></script>
     <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-DXGYQS69YM');</script>
     <title>Security — MonKey</title>
-    <meta name="description" content="MonKey security overview. Zero telemetry, no keystroke logging, sandboxed App Store app. Cloud AI only on explicit request, offline fallback built in.">
+    <meta name="description" content="MonKey security overview. Zero telemetry, no keystroke logging, sandboxed App Store app. AI runs locally on your Mac; your text never leaves the device.">
     <link rel="canonical" href="https://getmonkey.cc/security.html">
     <meta name="robots" content="index, follow">
     <style>
@@ -65,7 +65,7 @@
 
         <div class="badge-row">
             <img src="https://img.shields.io/badge/App_Store-Sandboxed-blue?logo=apple" alt="App Store: Sandboxed">
-            <img src="https://img.shields.io/badge/Offline_Fallback-Built_In-blue" alt="Offline Fallback: Built In">
+            <img src="https://img.shields.io/badge/On--Device_AI-Local-blue" alt="On-Device AI">
             <img src="https://img.shields.io/badge/Telemetry-None-brightgreen" alt="No Telemetry">
             <img src="https://img.shields.io/badge/Keylogging-None-brightgreen" alt="No Keylogging">
         </div>
@@ -74,7 +74,7 @@
         <p>MonKey is distributed exclusively through the <strong>Mac App Store</strong>. Every version is reviewed by Apple before release. The app runs in Apple's sandbox with only two entitlements:</p>
         <ul>
             <li><strong>App Sandbox</strong> &mdash; restricts file and system access to the app's own container</li>
-            <li><strong>Network Client</strong> &mdash; allows outgoing HTTPS connections (used for translation, grammar, and AI Wizard when you trigger them)</li>
+            <li><strong>Network Client</strong> &mdash; allows outgoing HTTPS connections (used only to send a bug report you choose to submit)</li>
         </ul>
         <p>No Full Disk Access, no file system access outside the sandbox, no background daemons.</p>
 
@@ -104,13 +104,13 @@
 
         <h2>Network Behavior</h2>
         <table>
-            <tr><th>Tier</th><th>Network Activity</th></tr>
+            <tr><th>Feature</th><th>Network Activity</th></tr>
             <tr><td>Layout correction</td><td><strong>Zero</strong> network connections. All processing happens locally on your Mac.</td></tr>
-            <tr><td>Translation &amp; Grammar</td><td>HTTPS requests <strong>only</strong> when you explicitly trigger them (Free: 2/day, PRO: unlimited). No internet &mdash; automatic offline fallback to Apple Translation and macOS spellcheck.</td></tr>
-            <tr><td>AI Wizard</td><td>HTTPS requests when triggered (PRO only). No background traffic.</td></tr>
+            <tr><td>Translation, Grammar &amp; AI Wizard</td><td><strong>Zero</strong> network connections. AI runs locally on your Mac and works offline.</td></tr>
+            <tr><td>Bug report</td><td>One HTTPS request, <strong>only</strong> when you choose to submit a report. No keystrokes or selected text are included.</td></tr>
         </table>
 
-        <p>No data is ever sent in the background. No keystrokes or text are transmitted unless you explicitly trigger a translation, grammar check, or AI Wizard on selected text.</p>
+        <p>No data is ever sent in the background. Your keystrokes and selected text never leave your Mac.</p>
 
         <h2>Data Flow</h2>
         <table>
@@ -118,8 +118,8 @@
             <tr><td>Keystrokes</td><td>In-memory buffer only</td><td>No &mdash; never written to disk</td></tr>
             <tr><td>Learned corrections</td><td>App sandbox container</td><td>Yes &mdash; only on your Mac</td></tr>
             <tr><td>Settings</td><td>App sandbox container</td><td>Yes &mdash; only on your Mac</td></tr>
-            <tr><td>Selected text</td><td>AI service over HTTPS</td><td>No &mdash; processed and discarded</td></tr>
-            <tr><td>Subscription status</td><td>Apple (App Store)</td><td>Managed by Apple &mdash; we don't store payment data</td></tr>
+            <tr><td>Selected text</td><td>Processed locally by on-device AI</td><td>No &mdash; never leaves your Mac</td></tr>
+            <tr><td>Purchase status</td><td>Apple (App Store)</td><td>Managed by Apple &mdash; we don't store payment data</td></tr>
         </table>
 
         <h2>Verify It Yourself</h2>
@@ -127,7 +127,7 @@
 
         <div class="verify-card">
             <h4>1. Network Monitor &mdash; Little Snitch or Lulu</h4>
-            <p>Install <a href="https://objective-see.org/products/lulu.html">Lulu</a> (free, by Objective-See) or <a href="https://obdev.at/products/littlesnitch/">Little Snitch</a> to monitor all network connections. On the free tier, MonKey produces <strong>zero</strong> outgoing connections.</p>
+            <p>Install <a href="https://objective-see.org/products/lulu.html">Lulu</a> (free, by Objective-See) or <a href="https://obdev.at/products/littlesnitch/">Little Snitch</a> to monitor all network connections. MonKey produces <strong>zero</strong> outgoing connections during normal use; the only exception is a bug report you choose to send.</p>
         </div>
 
         <div class="verify-card">
@@ -146,14 +146,14 @@
         </div>
 
         <h2>The Technology</h2>
-        <p>MonKey uses standard macOS APIs for keyboard monitoring, language detection, and text processing &mdash; the same kind of APIs used by other legitimate keyboard and text tools like Karabiner-Elements, TextExpander, Grammarly, and PopClip. Layout autocorrection uses only Apple's built-in frameworks. Translation and grammar connect to cloud AI services over HTTPS when explicitly triggered by the user.</p>
+        <p>MonKey uses standard macOS APIs for keyboard monitoring, language detection, and text processing &mdash; the same kind of APIs used by other legitimate keyboard and text tools like Karabiner-Elements, TextExpander, Grammarly, and PopClip. Layout autocorrection uses only Apple's built-in frameworks. Translation, grammar and AI Wizard run on local AI models on your Mac.</p>
 
         <h2>Local Data Storage</h2>
         <p>All app data is stored inside MonKey's sandbox container:</p>
         <ul>
             <li><code>~/Library/Containers/com.pearproduction.MonKey/Data/Library/Application Support/</code></li>
         </ul>
-        <p>Nothing is synced to any cloud. Uninstalling the app from the App Store removes all sandboxed data automatically.</p>
+        <p>Nothing is synced to any other service. Uninstalling the app from the App Store removes all sandboxed data automatically.</p>
 
         <h2>Report a Vulnerability</h2>
         <p>If you discover a security issue, please report it responsibly:</p>

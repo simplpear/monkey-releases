@@ -6,7 +6,7 @@
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-DXGYQS69YM"></script>
     <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-DXGYQS69YM');</script>
     <title>Privacy Policy — MonKey</title>
-    <meta name="description" content="MonKey privacy policy. Keystrokes never leave your Mac. Translation and grammar use cloud AI only on your request. Offline fallback included.">
+    <meta name="description" content="MonKey privacy policy. Keystrokes never leave your Mac. AI runs locally on your Mac; your text never leaves the device.">
     <link rel="canonical" href="https://getmonkey.cc/privacy.html">
     <meta name="robots" content="index, follow">
     <style>
@@ -31,7 +31,7 @@
     <div class="content">
         <a href="/" class="back">&larr; Back to MonKey</a>
         <h1>Privacy Policy</h1>
-        <p class="date">Last updated: February 2026</p>
+        <p class="date">Last updated: 2026-11-25</p>
 
         <h2>What MonKey Does</h2>
         <p>MonKey is a sandboxed macOS menu bar utility distributed through the Mac App Store. It provides four core functions: keyboard layout autocorrection, text translation, grammar checking, and custom AI actions (AI Wizard). It uses macOS Accessibility permission to detect layout mismatches and correct text.</p>
@@ -46,31 +46,17 @@
 
         <h2>What Stays on Your Mac</h2>
         <p>Layout autocorrection is <strong>100% offline</strong> &mdash; character mapping and dictionary lookup happen entirely on your Mac. Keystrokes are processed in memory and never saved or transmitted.</p>
+        <p>Translation, grammar checking and AI Wizard also run <strong>locally on your Mac</strong>. The text you select is processed on your device and is never sent to us or to any third party. These features work without an internet connection.</p>
 
         <h2>What Uses the Network</h2>
-        <p>Translation and grammar checking use cloud AI for all users (Free: 2/day, PRO: unlimited). Text is sent <strong>only when you explicitly trigger</strong> a translation, grammar check, or AI Wizard action. No internet? MonKey automatically falls back to Apple Translation and macOS spellcheck on your device.</p>
-
-        <p>Cloud requests send text you explicitly select to our secure proxy for processing:</p>
-
-        <table>
-            <tr><th>Feature</th><th>Service</th><th>Data Sent</th></tr>
-            <tr><td>AI Translation</td><td>Cloud AI (via secure proxy)</td><td>Selected text + language pair</td></tr>
-            <tr><td>Grammar &amp; Style</td><td>LanguageTool (via secure proxy)</td><td>Selected text + language</td></tr>
-            <tr><td>AI Wizard</td><td>Cloud AI (via secure proxy)</td><td>Selected text + your prompt</td></tr>
-        </table>
-
-        <ul>
-            <li>All requests are sent over HTTPS through our secure proxy server</li>
-            <li><strong>We do not store your text</strong> &mdash; it is processed in transit and discarded</li>
-            <li>No text is sent unless you explicitly trigger a translation, grammar check, or AI Wizard</li>
-            <li>Third-party services have their own privacy policies</li>
-        </ul>
+        <p>MonKey does not send your text anywhere and uses no cloud AI services. The only network request the app makes is an <strong>optional bug report</strong>, and only when you choose to submit one. A bug report contains the description you write, basic technical information about the app and your Mac, and an email address only if you provide one. It does not include your keystrokes or your selected text.</p>
+        <p>Purchases and the free trial are handled by Apple through the Mac App Store.</p>
 
         <h2>Learned Corrections</h2>
         <p>MonKey learns from corrections you accept to reduce false suggestions over time. This learning data (word pairs and frequency counts) is stored locally in the app's sandbox container and never transmitted.</p>
 
-        <h2>Subscription &amp; Payment</h2>
-        <p>Subscriptions are managed entirely by <strong>Apple through the App Store</strong> and StoreKit. We never receive or store your payment details, billing address, or Apple ID. Apple's <a href="https://www.apple.com/legal/privacy/">privacy policy</a> governs all payment processing.</p>
+        <h2>Purchase &amp; Payment</h2>
+        <p>MonKey is a one-time purchase handled entirely by <strong>Apple through the Mac App Store</strong> and StoreKit. We never receive or store your payment details, billing address, or Apple ID. Apple's <a href="https://www.apple.com/legal/privacy/">privacy policy</a> governs all payment processing.</p>
 
         <h2>Analytics &amp; Telemetry</h2>
         <p>MonKey does not include any analytics, tracking, crash reporting, or telemetry. We have no way of knowing how you use the app.</p>
@@ -80,14 +66,14 @@
         <ul>
             <li><code>~/Library/Containers/com.pearproduction.MonKey/Data/Library/Application Support/</code></li>
         </ul>
-        <p>Nothing is synced to any cloud. Uninstalling the app from the App Store removes all sandboxed data automatically.</p>
+        <p>Nothing is synced to any other service. Uninstalling the app from the App Store removes all sandboxed data automatically.</p>
 
         <h2>macOS Permissions</h2>
         <table>
             <tr><th>Permission</th><th>Why</th></tr>
             <tr><td>Accessibility</td><td>Detect keyboard layout mismatches and correct text in apps</td></tr>
         </table>
-        <p>MonKey runs in Apple's sandbox with only two entitlements: <strong>App Sandbox</strong> and <strong>Network Client</strong> (for cloud features). No camera, microphone, contacts, location, or Full Disk Access is requested or used.</p>
+        <p>MonKey runs in Apple's sandbox with only two entitlements: <strong>App Sandbox</strong> and <strong>Network Client</strong> (used only to send a bug report you choose to submit). No camera, microphone, contacts, location, or Full Disk Access is requested or used.</p>
 
         <h2>Contact</h2>
         <p>Questions about privacy? <a href="mailto:hello@getmonkey.cc">hello@getmonkey.cc</a></p>
