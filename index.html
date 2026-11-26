@@ -958,7 +958,7 @@
             .why-num { font-size: 30px; }
             .why-tile p { font-size: 13.5px; }
             .why-chart { padding: 18px 16px 20px; }
-            .why-row { grid-template-columns: 136px 1fr 46px; gap: 10px; }
+            .why-row { grid-template-columns: 112px 1fr 84px; gap: 10px; } .why-val { font-size: 13px; white-space: normal; line-height: 1.2; }
             .why-label { font-size: 13px; }
         }
         @media (max-width: 480px) {
@@ -977,14 +977,14 @@
         .why-group { padding: 12px 0 10px; }
         .why-group + .why-group { border-top: 1px solid rgba(255, 255, 255, 0.07); margin-top: 6px; padding-top: 16px; }
         .why-group h4 { font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-3); margin-bottom: 8px; }
-        .why-row { grid-template-columns: 170px 1fr 52px; }
+        .why-row { grid-template-columns: 170px 1fr 128px; }
         .why-label { white-space: normal; line-height: 1.25; }
         .why-val { white-space: nowrap; }
         .why-star { margin-top: 8px; font-size: 12.5px; font-weight: 600; line-height: 1.5; color: var(--text-3); }
         @media (max-width: 600px) {
             .why-num { font-size: 25px; }
             .why-charts { padding: 18px 16px 16px; }
-            .why-row { grid-template-columns: 136px 1fr 46px; }
+            .why-row { grid-template-columns: 112px 1fr 84px; }
             .why-val { font-size: 13.5px; }
         }
         @media (max-width: 480px) {
@@ -1029,6 +1029,10 @@
         .top-nav.scrolled a.nav-cta { opacity: 1; transform: none; pointer-events: auto; }
         .top-nav.scrolled a.nav-cta:hover { background: var(--grad-orange); filter: brightness(1.08); transform: scale(1.04); }
         @media (max-width: 600px) { .top-nav a.nav-cta { font-size: 14px; padding: 0 14px 0 12px; } }
+        @media (max-width: 600px) {
+            .why-charts .why-row { grid-template-columns: 112px 1fr 76px; }
+            .why-charts .why-val { font-size: 12.5px; white-space: normal; line-height: 1.2; overflow-wrap: anywhere; }
+        }
     </style>
 </head>
 <body>
@@ -1190,10 +1194,11 @@
             <h3>Accuracy*</h3>
             <div class="why-group">
                 <h4>English</h4>
-                <div class="why-row why-me"><span class="why-label"><img src="icon-pro.png" alt="">MonKey</span><span class="why-track"><span class="why-bar" style="width: 48%"></span></span><span class="why-val">48%</span></div>
-                <div class="why-row"><span class="why-label"><img src="languagetool.png" alt="">LanguageTool</span><span class="why-track"><span class="why-bar" style="width: 24%"></span></span><span class="why-val">24%</span></div>
+                <div class="why-row why-me"><span class="why-label"><img src="icon-pro.png" alt="">MonKey</span><span class="why-track"><span class="why-bar" style="width: 100%"></span></span><span class="why-val"></span></div>
+                <div class="why-row"><span class="why-label"><img src="languagetool.png" alt="">LanguageTool</span><span class="why-track"><span class="why-bar" style="width: 50%"></span></span><span class="why-val">2×&nbsp;worse</span></div>
+                <div class="why-row"><span class="why-label"><span class="why-logo-mac" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2 19h20"/></svg></span>macOS</span><span class="why-track"><span class="why-bar" style="width: 28%"></span></span><span class="why-val">3.5×&nbsp;worse</span></div>
             </div>
-            <p class="why-star">* Accuracy — how many mistakes are found and fixed correctly, with extra weight on never breaking correct text. Measured by us, November 2026: BEA-19, free LanguageTool.</p>
+            <p class="why-star">* Accuracy — how many mistakes are found and fixed correctly, with extra weight on never breaking correct text. Measured by us, November 2026: BEA-19, free LanguageTool, macOS 26.</p>
         </div>
         <div class="why-cmp">
             <h3>No cloud, no subscription</h3>
