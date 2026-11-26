@@ -1015,10 +1015,25 @@
             .why-cmp-row .why-label img { width: 18px; height: 18px; border-radius: 5px; }
             .why-ok::before, .why-no::before { width: 16px; height: 16px; background-size: 10px; }
         }
+        /* Sticky header CTA: appears once the hero download button scrolls out of view */
+        .top-nav a.nav-cta {
+            width: auto; height: 40px; padding: 0 18px 0 14px; gap: 8px;
+            border-radius: 999px; border: 0;
+            background: var(--grad-orange); color: #fff;
+            font-size: 15px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap;
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 6px 18px rgba(219, 102, 20, 0.38);
+            opacity: 0; transform: translateY(-6px); pointer-events: none;
+            transition: opacity 0.18s var(--ease), transform 0.18s var(--ease), filter 0.15s var(--ease);
+        }
+        .top-nav a.nav-cta img { width: 16px; height: 16px; transform: translateY(-1px); filter: brightness(0) invert(1); }
+        .top-nav.scrolled a.nav-cta { opacity: 1; transform: none; pointer-events: auto; }
+        .top-nav.scrolled a.nav-cta:hover { background: var(--grad-orange); filter: brightness(1.08); transform: scale(1.04); }
+        @media (max-width: 600px) { .top-nav a.nav-cta { font-size: 14px; padding: 0 14px 0 12px; } }
     </style>
 </head>
 <body>
     <nav class="top-nav">
+        <a href="https://github.com/simplpear/monkey-releases/releases/latest" class="nav-cta" tabindex="-1"><img src="apple.svg" alt="">Download</a>
         <a href="https://github.com/simplpear/monkey-releases" title="GitHub" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="#ccc"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg></a>
         <a href="uk/" title="Українська"><span class="flag">&#x1F1FA;&#x1F1E6;</span></a>
     </nav>
@@ -1356,5 +1371,13 @@
             <a href="mailto:hello@getmonkey.cc">Contact</a>
         </nav>
     </footer>
+    <script>
+        (function () {
+            var nav = document.querySelector('.top-nav'), hero = document.querySelector('.download-btn');
+            if (!nav || !hero || !('IntersectionObserver' in window)) return;
+            var cta = nav.querySelector('.nav-cta');
+            new IntersectionObserver(function (e) { var on = !e[0].isIntersecting; nav.classList.toggle('scrolled', on); if (cta) cta.tabIndex = on ? 0 : -1; }).observe(hero);
+        })();
+    </script>
 </body>
 </html>
