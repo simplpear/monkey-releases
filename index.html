@@ -810,9 +810,17 @@
         .price-meta {
             display: flex;
             align-items: center;
-            flex-wrap: wrap;
-            gap: 6px 8px;
+            flex-wrap: nowrap;
+            white-space: nowrap;
+            gap: 6px;
             margin-top: 6px;
+        }
+        .plan-pro .plan-header-text { flex: 1 1 auto; min-width: 0; container-type: inline-size; }
+        /* Badge text shortens to "Promo" when the full label + "One-time purchase" don't fit on one line */
+        .price-meta .lb-short { display: none; }
+        @container (max-width: 240px) {
+            .price-meta .lb-full { display: none; }
+            .price-meta .lb-short { display: inline; }
         }
         .price-meta .launch-badge { margin-left: 0; vertical-align: 0; }
         @media (max-width: 600px) {
@@ -987,7 +995,7 @@
                 <div class="plan-header-text">
                     <h3 style="color:#c77dff;">Professor Monkey</h3>
                     <div class="price" style="color:#c77dff;"><!-- LAUNCH-PRICE:START --><s class="launch-only">$14.99</s><!-- LAUNCH-PRICE:END --><span class="price-now">$9.99</span></div>
-                    <div class="price-meta"><span class="launch-badge launch-only">Launch price</span><span class="price-once">One-time purchase</span></div>
+                    <div class="price-meta"><span class="launch-badge launch-only"><span class="lb-full">Launch price</span><span class="lb-short">Promo</span></span><span class="price-once">One-time purchase</span></div>
                 </div>
             </div>
             <div class="plan-divider"></div>
