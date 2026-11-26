@@ -835,7 +835,7 @@
         .why {
             max-width: 760px;
             margin: 0 auto;
-            padding: 0 24px 64px;
+            padding: 0 24px 24px;
         }
         .why-tiles {
             display: grid;
@@ -911,6 +911,8 @@
             white-space: nowrap;
         }
         .why-label img { width: 22px; height: 22px; border-radius: 6px; }
+        .why-logo-mac { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 6px; background: linear-gradient(180deg, #8e8e96, #5e5e66); flex: 0 0 auto; }
+        .why-logo-mac svg { width: 14px; height: 14px; }
         .why-me .why-label { color: var(--text); font-weight: 800; }
         .why-track {
             height: 14px;
@@ -1129,7 +1131,6 @@
     <!-- Why MonKey (measured) -->
     <div class="section-title">
         <h2>Чому MonKey</h2>
-        <p>Ми виміряли. Усе працює на вашому Mac, без хмари.</p>
     </div>
 
     <div class="why">
@@ -1156,17 +1157,16 @@
             <div class="why-group">
                 <h4>Українська</h4>
                 <div class="why-row why-me"><span class="why-label"><img src="../icon-pro.png" alt="">MonKey</span><span class="why-track"><span class="why-bar" style="width: 100.0%"></span></span><span class="why-val"></span></div>
-                <div class="why-row"><span class="why-label">LanguageTool</span><span class="why-track"><span class="why-bar" style="width: 40.0%"></span></span><span class="why-val">у&nbsp;2,5&nbsp;раза</span></div>
-                <div class="why-row"><span class="why-label">macOS (лише правопис)</span><span class="why-track"><span class="why-bar" style="width: 15.0%"></span></span><span class="why-val">у&nbsp;7&nbsp;разів</span></div>
+                <div class="why-row"><span class="why-label"><img src="../languagetool.png" alt="">LanguageTool</span><span class="why-track"><span class="why-bar" style="width: 40.0%"></span></span><span class="why-val">у&nbsp;2,5&nbsp;раза</span></div>
+                <div class="why-row"><span class="why-label"><span class="why-logo-mac" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2 19h20"/></svg></span>macOS (лише правопис)</span><span class="why-track"><span class="why-bar" style="width: 15.0%"></span></span><span class="why-val">у&nbsp;7&nbsp;разів</span></div>
             </div>
             <div class="why-group">
                 <h4>Англійська</h4>
                 <div class="why-row why-me"><span class="why-label"><img src="../icon-pro.png" alt="">MonKey</span><span class="why-track"><span class="why-bar" style="width: 80.0%"></span></span><span class="why-val"></span></div>
-                <div class="why-row"><span class="why-label">LanguageTool</span><span class="why-track"><span class="why-bar" style="width: 40.0%"></span></span><span class="why-val">удвічі</span></div>
+                <div class="why-row"><span class="why-label"><img src="../languagetool.png" alt="">LanguageTool</span><span class="why-track"><span class="why-bar" style="width: 40.0%"></span></span><span class="why-val">удвічі</span></div>
             </div>
-            <p class="why-star">* Точність — скільки помилок знайдено й виправлено правильно, з акцентом на те, щоб не зіпсувати правильний текст.</p>
+            <p class="why-star">* Точність — скільки помилок знайдено й виправлено правильно, з акцентом на те, щоб не зіпсувати правильний текст.<br>Виміряно нами, листопад 2026: UA-GEC (Grammarly, CC-BY-4.0), BEA-19, безкоштовний LanguageTool, macOS 26, Apple M1 Pro.</p>
         </div>
-        <p class="why-foot">Виміряно нами, листопад 2026: UA-GEC (Grammarly, CC-BY-4.0), BEA-19, безкоштовний LanguageTool, macOS 26, Apple M1 Pro.</p>
     </div>
 
     <!-- Pricing -->

@@ -835,7 +835,7 @@
         .why {
             max-width: 760px;
             margin: 0 auto;
-            padding: 0 24px 64px;
+            padding: 0 24px 24px;
         }
         .why-tiles {
             display: grid;
@@ -914,6 +914,8 @@
             white-space: nowrap;
         }
         .why-label img { width: 22px; height: 22px; border-radius: 6px; }
+        .why-logo-mac { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 6px; background: linear-gradient(180deg, #8e8e96, #5e5e66); flex: 0 0 auto; }
+        .why-logo-mac svg { width: 14px; height: 14px; }
         .why-me .why-label { color: var(--text); font-weight: 800; }
         .why-track {
             height: 14px;
@@ -1132,7 +1134,6 @@
     <!-- Why MonKey (measured) -->
     <div class="section-title">
         <h2>Why MonKey</h2>
-        <p>We measured it. Everything runs on your Mac, no cloud.</p>
     </div>
 
     <div class="why">
@@ -1155,11 +1156,10 @@
             <div class="why-group">
                 <h4>English</h4>
                 <div class="why-row why-me"><span class="why-label"><img src="icon-pro.png" alt="">MonKey</span><span class="why-track"><span class="why-bar" style="width: 80.0%"></span></span><span class="why-val"></span></div>
-                <div class="why-row"><span class="why-label">LanguageTool</span><span class="why-track"><span class="why-bar" style="width: 40.0%"></span></span><span class="why-val">2×</span></div>
+                <div class="why-row"><span class="why-label"><img src="languagetool.png" alt="">LanguageTool</span><span class="why-track"><span class="why-bar" style="width: 40.0%"></span></span><span class="why-val">2×</span></div>
             </div>
-            <p class="why-star">* Accuracy — how many mistakes are found and fixed correctly, with extra weight on never breaking correct text.</p>
+            <p class="why-star">* Accuracy — how many mistakes are found and fixed correctly, with extra weight on never breaking correct text.<br>Measured by us, November 2026: BEA-19, free LanguageTool, Apple M1 Pro.</p>
         </div>
-        <p class="why-foot">Measured by us, November 2026: BEA-19, free LanguageTool, Apple M1 Pro.</p>
     </div>
 
     <!-- Pricing -->
