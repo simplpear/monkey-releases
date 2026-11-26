@@ -765,6 +765,62 @@
             .feature, .plan, .download-btn, .top-nav a, .trust-link, .icon-flip-inner { transition: none; }
             .feature:hover, .plan:hover, .download-btn:hover, .top-nav a:hover, .trust-link:hover { transform: none; }
         }
+
+        /* FAQ: one glass list card, rows with coloured icon tiles (like the app's Pro tab) */
+        .features.faq {
+            grid-template-columns: 1fr;
+            gap: 0;
+        }
+        .faq .feature {
+            display: grid;
+            grid-template-columns: 40px 1fr;
+            column-gap: 16px;
+            align-items: start;
+            padding: 18px 22px;
+            border-radius: 0;
+            border-top-width: 0;
+            box-shadow: none;
+        }
+        .faq .feature:first-child { border-top-width: 1px; border-radius: var(--r-card) var(--r-card) 0 0; }
+        .faq .feature:last-child { border-radius: 0 0 var(--r-card) var(--r-card); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22); }
+        .faq .feature:not(:last-child) { border-bottom-color: rgba(255, 255, 255, 0.07); }
+        .faq .feature:hover { transform: none; box-shadow: none; border-color: var(--stroke); border-bottom-color: rgba(255, 255, 255, 0.07); }
+        .faq .feature:last-child:hover { box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22); border-bottom-color: var(--stroke); }
+        .faq .feature::before {
+            content: "";
+            grid-row: 1 / span 2;
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: var(--faq-icon) center / 20px no-repeat, var(--grad-purple);
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+        }
+        .faq h3 { font-size: 16.5px; font-weight: 800; margin: 1px 0 4px; line-height: 1.3; }
+        .faq p { font-size: 14.5px; line-height: 1.55; }
+        .faq .feature:nth-child(1) { --faq-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17 2l4 4-4 4'/%3E%3Cpath d='M3 11v-1a4 4 0 0 1 4-4h14'/%3E%3Cpath d='M7 22l-4-4 4-4'/%3E%3Cpath d='M21 13v1a4 4 0 0 1-4 4H3'/%3E%3Cpath d='M4 4l16 16'/%3E%3C/svg%3E"); }
+        .faq .feature:nth-child(2) { --faq-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='8' width='18' height='4' rx='1'/%3E%3Cpath d='M12 8v13'/%3E%3Cpath d='M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7'/%3E%3Cpath d='M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5'/%3E%3C/svg%3E"); }
+        .faq .feature:nth-child(3) { --faq-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E"); }
+        .faq .feature:nth-child(4) { --faq-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='11' width='16' height='10' rx='2'/%3E%3Cpath d='M8 11V7a4 4 0 0 1 8 0v4'/%3E%3C/svg%3E"); }
+        .faq .feature:nth-child(5) { --faq-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='8' r='4'/%3E%3Cpath d='M2 21v-1a6 6 0 0 1 12 0v1'/%3E%3Cpath d='M16 11l2 2 4-4'/%3E%3C/svg%3E"); }
+        .faq .feature:nth-child(6) { --faq-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 12a9 9 0 1 1-3-6.7L21 8'/%3E%3Cpath d='M21 3v5h-5'/%3E%3C/svg%3E"); }
+        .faq .feature:nth-child(2)::before, .faq .feature:nth-child(3)::before { background: var(--faq-icon) center / 20px no-repeat, var(--grad-orange); }
+        .faq .feature:nth-child(4)::before { background: var(--faq-icon) center / 20px no-repeat, var(--grad-green); }
+
+        /* Professor card: launch badge + "One-time purchase" on one line */
+        .price-meta {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px 8px;
+            margin-top: 6px;
+        }
+        .price-meta .launch-badge { margin-left: 0; vertical-align: 0; }
+        @media (max-width: 600px) {
+            .faq .feature { grid-template-columns: 34px 1fr; column-gap: 12px; padding: 16px; }
+            .faq .feature::before { width: 34px; height: 34px; border-radius: 10px; background-size: 17px, auto; }
+            .faq h3 { font-size: 16px; }
+        }
+        .price-once { font-size: 12px; font-weight: 600; color: var(--text-3); }
     </style>
 </head>
 <body>
@@ -929,9 +985,9 @@
             <div class="plan-header">
                 <img src="Card%203%20-%20premium.png" alt="Professor" class="plan-mascot">
                 <div class="plan-header-text">
-                    <h3 style="color:#c77dff;">Professor</h3>
-                    <div class="price" style="color:#c77dff;"><!-- LAUNCH-PRICE:START --><s class="launch-only">$14.99</s><!-- LAUNCH-PRICE:END --><span class="price-now">$9.99</span><span class="launch-badge launch-only">Launch price</span></div>
-                    <div class="price-note">one purchase &middot; Mac App Store</div>
+                    <h3 style="color:#c77dff;">Professor Monkey</h3>
+                    <div class="price" style="color:#c77dff;"><!-- LAUNCH-PRICE:START --><s class="launch-only">$14.99</s><!-- LAUNCH-PRICE:END --><span class="price-now">$9.99</span></div>
+                    <div class="price-meta"><span class="launch-badge launch-only">Launch price</span><span class="price-once">One-time purchase</span></div>
                 </div>
             </div>
             <div class="plan-divider"></div>
@@ -974,10 +1030,6 @@
         <div class="feature">
             <h3>Will future versions be included?</h3>
             <p>The purchase covers MonKey and its updates. A future major version may be offered as a separate purchase.</p>
-        </div>
-        <div class="feature">
-            <h3>How do I get a refund?</h3>
-            <p>Purchases are handled by Apple. Request a refund at <a href="https://reportaproblem.apple.com" style="color:#DB6614;">reportaproblem.apple.com</a>.</p>
         </div>
     </div>
 
