@@ -70,10 +70,10 @@
     <div class="content">
         <a href="/" class="back">&larr; Back to MonKey</a>
         <h1>Privacy Policy</h1>
-        <p class="date">Last updated: 2026-11-25</p>
+        <p class="date">Last updated: 2026-11-26</p>
 
         <h2>What MonKey Does</h2>
-        <p>MonKey is a sandboxed macOS menu bar utility distributed through the Mac App Store. It provides four core functions: keyboard layout autocorrection, text translation, grammar checking, and custom AI actions (AI Wizard). It uses macOS Accessibility permission to detect layout mismatches and correct text.</p>
+        <p>MonKey is a macOS menu bar utility distributed through the Mac App Store. It provides four functions: keyboard layout autocorrection, text translation, grammar checking, and custom AI actions (AI Wizard). It uses macOS Accessibility permission to detect layout mismatches and correct text.</p>
 
         <h2>What Data MonKey Accesses</h2>
 
@@ -85,10 +85,15 @@
 
         <h2>What Stays on Your Mac</h2>
         <p>Layout autocorrection is <strong>100% offline</strong> &mdash; character mapping and dictionary lookup happen entirely on your Mac. Keystrokes are processed in memory and never saved or transmitted.</p>
-        <p>Translation, grammar checking and AI Wizard also run <strong>locally on your Mac</strong>. The text you select is processed on your device and is never sent to us or to any third party. These features work without an internet connection.</p>
+        <p>Translation, grammar checking and AI Wizard also run <strong>locally on your Mac</strong>. The text you select is processed on your device and is never sent to us or to any third party. After you download the AI models, these features work without an internet connection.</p>
 
         <h2>What Uses the Network</h2>
-        <p>MonKey does not send your text anywhere and uses no cloud AI services. The only network request the app makes is an <strong>optional bug report</strong>, and only when you choose to submit one. A bug report contains the description you write, basic technical information about the app and your Mac, and an email address only if you provide one. It does not include your keystrokes or your selected text.</p>
+        <p>MonKey never sends your text or keystrokes anywhere and uses no cloud AI services. The app makes only these network requests:</p>
+        <ul>
+            <li><strong>Checking for AI model updates</strong> &mdash; automatically, about once a day, the app downloads a signed model catalog from <code>models.getmonkey.cc</code>. It contains no personal data.</li>
+            <li><strong>Downloading AI models</strong> &mdash; only when you click &ldquo;Download&rdquo; in Settings &rarr; AI. Files come from our mirrors (<code>models.getmonkey.cc</code>, Hugging Face) and, for translation language pairs, from Mozilla's public Firefox Translations storage. Like any download server, they see standard request data such as your IP address.</li>
+            <li><strong>Bug report</strong> &mdash; only when you choose to submit one. It contains the description you write, basic technical information about the app and your Mac, and an email address only if you provide one.</li>
+        </ul>
         <p>Purchases are handled by Apple through the Mac App Store. Free Professor uses are counted on your Mac and need no network request.</p>
 
         <h2>Learned Corrections</h2>
@@ -101,18 +106,14 @@
         <p>MonKey does not include any analytics, tracking, crash reporting, or telemetry. We have no way of knowing how you use the app.</p>
 
         <h2>Local Data Storage</h2>
-        <p>All app data is stored inside MonKey's sandbox container:</p>
-        <ul>
-            <li><code>~/Library/Containers/com.pearproduction.MonKey/Data/Library/Application Support/</code></li>
-        </ul>
-        <p>Nothing is synced to any other service. Uninstalling the app from the App Store removes all sandboxed data automatically.</p>
+        <p>All app data stays in MonKey's sandbox container on your Mac and isn't synced anywhere.</p>
 
         <h2>macOS Permissions</h2>
         <table>
             <tr><th>Permission</th><th>Why</th></tr>
             <tr><td>Accessibility</td><td>Detect keyboard layout mismatches and correct text in apps</td></tr>
         </table>
-        <p>MonKey runs in Apple's sandbox with only two entitlements: <strong>App Sandbox</strong> and <strong>Network Client</strong> (used only to send a bug report you choose to submit). No camera, microphone, contacts, location, or Full Disk Access is requested or used.</p>
+        <p>MonKey runs in Apple's sandbox with only two entitlements: <strong>App Sandbox</strong> and <strong>Network Client</strong> (used to check for and download AI models, and to send a bug report you choose to submit). No camera, microphone, contacts, location, or Full Disk Access is requested or used.</p>
 
         <h2>Contact</h2>
         <p>Questions about privacy? <a href="mailto:hello@getmonkey.cc">hello@getmonkey.cc</a></p>

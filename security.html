@@ -113,7 +113,7 @@
         <p>MonKey is distributed exclusively through the <strong>Mac App Store</strong>. Every version is reviewed by Apple before release. The app runs in Apple's sandbox with only two entitlements:</p>
         <ul>
             <li><strong>App Sandbox</strong> &mdash; restricts file and system access to the app's own container</li>
-            <li><strong>Network Client</strong> &mdash; allows outgoing HTTPS connections (used only to send a bug report you choose to submit)</li>
+            <li><strong>Network Client</strong> &mdash; allows outgoing HTTPS connections (used to check for and download AI models, and to send a bug report you choose to submit)</li>
         </ul>
         <p>No Full Disk Access, no file system access outside the sandbox, no background daemons.</p>
 
@@ -145,11 +145,12 @@
         <table>
             <tr><th>Feature</th><th>Network Activity</th></tr>
             <tr><td>Layout correction</td><td><strong>Zero</strong> network connections. All processing happens locally on your Mac.</td></tr>
-            <tr><td>Translation, Grammar &amp; AI Wizard</td><td><strong>Zero</strong> network connections. AI runs locally on your Mac and works offline.</td></tr>
+            <tr><td>Translation, Grammar &amp; AI Wizard</td><td><strong>No</strong> network connections while working &mdash; AI runs locally after the models are downloaded.</td></tr>
+            <tr><td>AI models</td><td>Update check about once a day (a signed model catalog, no personal data). Models are downloaded <strong>only</strong> when you click &ldquo;Download&rdquo;. Your text is never included.</td></tr>
             <tr><td>Bug report</td><td>One HTTPS request, <strong>only</strong> when you choose to submit a report. No keystrokes or selected text are included.</td></tr>
         </table>
 
-        <p>No data is ever sent in the background. Your keystrokes and selected text never leave your Mac.</p>
+        <p>Your keystrokes and selected text never leave your Mac.</p>
 
         <h2>Data Flow</h2>
         <table>
@@ -166,7 +167,7 @@
 
         <div class="verify-card">
             <h4>1. Network Monitor &mdash; Little Snitch or Lulu</h4>
-            <p>Install <a href="https://objective-see.org/products/lulu.html">Lulu</a> (free, by Objective-See) or <a href="https://obdev.at/products/littlesnitch/">Little Snitch</a> to monitor all network connections. MonKey produces <strong>zero</strong> outgoing connections during normal use; the only exception is a bug report you choose to send.</p>
+            <p>Install <a href="https://objective-see.org/products/lulu.html">Lulu</a> (free, by Objective-See) or <a href="https://obdev.at/products/littlesnitch/">Little Snitch</a> to monitor all network connections. While you work, MonKey makes <strong>no</strong> outgoing connections. The only ones are the daily AI model update check, model downloads you start, and a bug report you choose to send.</p>
         </div>
 
         <div class="verify-card">
@@ -185,14 +186,14 @@
         </div>
 
         <h2>The Technology</h2>
-        <p>MonKey uses standard macOS APIs for keyboard monitoring, language detection, and text processing &mdash; the same kind of APIs used by other legitimate keyboard and text tools like Karabiner-Elements, TextExpander, Grammarly, and PopClip. Layout autocorrection uses only Apple's built-in frameworks. Translation, grammar and AI Wizard run on local AI models on your Mac.</p>
+        <p>MonKey uses standard macOS APIs for keyboard monitoring, language detection, and text processing. Layout autocorrection uses only Apple's built-in frameworks. Translation, grammar and AI Wizard run on local AI models on your Mac.</p>
 
         <h2>Local Data Storage</h2>
         <p>All app data is stored inside MonKey's sandbox container:</p>
         <ul>
             <li><code>~/Library/Containers/com.pearproduction.MonKey/Data/Library/Application Support/</code></li>
         </ul>
-        <p>Nothing is synced to any other service. Uninstalling the app from the App Store removes all sandboxed data automatically.</p>
+        <p>Nothing is synced to any other service.</p>
 
         <h2>Report a Vulnerability</h2>
         <p>If you discover a security issue, please report it responsibly:</p>
@@ -200,7 +201,7 @@
             <li>Email: <a href="mailto:hello@getmonkey.cc">hello@getmonkey.cc</a></li>
             <li>Subject: <code>[SECURITY] Brief description</code></li>
         </ul>
-        <p>We acknowledge reports within 48 hours and aim to fix critical issues within 7 days.</p>
+        <p>We'll get back to you as soon as possible.</p>
 
         <h2>Contact</h2>
         <p>Questions about security or privacy? <a href="mailto:hello@getmonkey.cc">hello@getmonkey.cc</a></p>
