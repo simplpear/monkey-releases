@@ -876,14 +876,6 @@
             color: var(--text-2);
             line-height: 1.5;
         }
-        .why-note {
-            margin: 18px auto 18px;
-            max-width: 560px;
-            text-align: center;
-            font-size: 14px;
-            font-weight: 700;
-            color: var(--text-2);
-        }
         .why-charts {
             display: grid;
             gap: 0;
@@ -972,6 +964,31 @@
         @media (prefers-reduced-motion: reduce) {
             .why-tile { transition: none; }
             .why-tile:hover { transform: none; }
+        }
+        /* Why MonKey v2: smaller numbers, one chart card with groups, multiplier labels */
+        .why-num { font-size: 31px; }
+        .why-charts { padding: 20px 22px 18px; }
+        .why-charts > h3 { font-size: 17px; font-weight: 800; margin-bottom: 4px; }
+        .why-group { padding: 12px 0 10px; }
+        .why-group + .why-group { border-top: 1px solid rgba(255, 255, 255, 0.07); margin-top: 6px; padding-top: 16px; }
+        .why-group h4 { font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-3); margin-bottom: 8px; }
+        .why-row { grid-template-columns: 170px 1fr 92px; }
+        .why-label { white-space: normal; line-height: 1.25; }
+        .why-val { white-space: nowrap; }
+        .why-star { margin-top: 8px; font-size: 12.5px; font-weight: 600; line-height: 1.5; color: var(--text-3); }
+        @media (max-width: 600px) {
+            .why-num { font-size: 25px; }
+            .why-charts { padding: 18px 16px 16px; }
+            .why-row { grid-template-columns: 96px 1fr 74px; }
+            .why-val { font-size: 13.5px; }
+        }
+        @media (max-width: 480px) {
+            .why-num { font-size: 23px; }
+        }
+        .why-tiles + .why-charts { margin-top: 16px; }
+        @media (max-width: 480px) {
+            .why-tile { display: block; }
+            .why-num { margin-bottom: 6px; }
         }
     </style>
 </head>
@@ -1118,37 +1135,38 @@
     <div class="why">
         <div class="why-tiles">
             <div class="why-tile">
-                <div class="why-num">у&nbsp;7× точніше</div>
+                <div class="why-num">у&nbsp;7&nbsp;разів точніше</div>
                 <p>за вбудовану перевірку правопису macOS для української</p>
             </div>
             <div class="why-tile">
-                <div class="why-num">1,6&nbsp;%</div>
-                <p>правильних речень, які MonKey чіпає. У macOS — 12,6&nbsp;%, у LanguageTool — 18,3&nbsp;%</p>
+                <div class="why-num">у&nbsp;8&nbsp;разів менше</div>
+                <p>хибних виправлень, ніж у macOS: MonKey майже не чіпає правильний текст</p>
             </div>
             <div class="why-tile">
-                <div class="why-num">майже&nbsp;2×</div>
-                <p>точніше за безкоштовний LanguageTool в англійській граматиці</p>
+                <div class="why-num">удвічі точніше</div>
+                <p>за безкоштовний LanguageTool в англійській граматиці</p>
             </div>
             <div class="why-tile">
                 <div class="why-num">~10&nbsp;мс</div>
                 <p>на речення, офлайн, на вашому Mac</p>
             </div>
         </div>
-        <p class="why-note">macOS не перевіряє граматику й пунктуацію української — MonKey перевіряє.</p>
         <div class="why-charts">
-            <div class="why-chart">
-                <h3>Українська граматика, точність (F0.5, більше — краще)</h3>
-                <div class="why-row why-me"><span class="why-label"><img src="../icon-pro.png" alt="">MonKey</span><span class="why-track"><span class="why-bar" style="width: 100.0%"></span></span><span class="why-val">0,60</span></div>
-                <div class="why-row"><span class="why-label">LanguageTool</span><span class="why-track"><span class="why-bar" style="width: 40.0%"></span></span><span class="why-val">0,24</span></div>
-                <div class="why-row"><span class="why-label">macOS</span><span class="why-track"><span class="why-bar" style="width: 15.0%"></span></span><span class="why-val">0,09</span></div>
+            <h3>Наскільки MonKey точніший*</h3>
+            <div class="why-group">
+                <h4>Українська</h4>
+                <div class="why-row why-me"><span class="why-label"><img src="../icon-pro.png" alt="">MonKey</span><span class="why-track"><span class="why-bar" style="width: 100.0%"></span></span><span class="why-val"></span></div>
+                <div class="why-row"><span class="why-label">LanguageTool</span><span class="why-track"><span class="why-bar" style="width: 40.0%"></span></span><span class="why-val">у&nbsp;2,5&nbsp;раза</span></div>
+                <div class="why-row"><span class="why-label">macOS (лише правопис)</span><span class="why-track"><span class="why-bar" style="width: 15.0%"></span></span><span class="why-val">у&nbsp;7&nbsp;разів</span></div>
             </div>
-            <div class="why-chart">
-                <h3>Англійська граматика, точність (F0.5, більше — краще)</h3>
-                <div class="why-row why-me"><span class="why-label"><img src="../icon-pro.png" alt="">MonKey</span><span class="why-track"><span class="why-bar" style="width: 81.7%"></span></span><span class="why-val">0,49</span></div>
-                <div class="why-row"><span class="why-label">LanguageTool</span><span class="why-track"><span class="why-bar" style="width: 46.7%"></span></span><span class="why-val">0,28</span></div>
+            <div class="why-group">
+                <h4>Англійська</h4>
+                <div class="why-row why-me"><span class="why-label"><img src="../icon-pro.png" alt="">MonKey</span><span class="why-track"><span class="why-bar" style="width: 80.0%"></span></span><span class="why-val"></span></div>
+                <div class="why-row"><span class="why-label">LanguageTool</span><span class="why-track"><span class="why-bar" style="width: 40.0%"></span></span><span class="why-val">удвічі</span></div>
             </div>
+            <p class="why-star">* Точність — скільки помилок знайдено й виправлено правильно, з акцентом на те, щоб не зіпсувати правильний текст.</p>
         </div>
-        <p class="why-foot">Виміряно нами у листопаді 2026. Українська: UA-GEC test, 2 696 речень (UA-GEC, Grammarly, CC-BY-4.0), F0.5 по правках; macOS 26 NSSpellChecker; LanguageTool — безкоштовна версія, рівень picky. Англійська: CoNLL-14 test, ERRANT F0.5; LanguageTool — безкоштовна версія, en-US. Швидкість — Apple M1 Pro.</p>
+        <p class="why-foot">Виміряно нами, листопад 2026: UA-GEC (Grammarly, CC-BY-4.0), BEA-19, безкоштовний LanguageTool, macOS 26, Apple M1 Pro.</p>
     </div>
 
     <!-- Pricing -->

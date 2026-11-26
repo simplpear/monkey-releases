@@ -879,14 +879,6 @@
         .why-tiles-3 { grid-template-columns: repeat(3, 1fr); }
         .why-tiles-3 + .why-charts { margin-top: 16px; }
         @media (max-width: 720px) { .why-tiles-3 { grid-template-columns: 1fr; } }
-        .why-note {
-            margin: 18px auto 18px;
-            max-width: 560px;
-            text-align: center;
-            font-size: 14px;
-            font-weight: 700;
-            color: var(--text-2);
-        }
         .why-charts {
             display: grid;
             gap: 0;
@@ -975,6 +967,31 @@
         @media (prefers-reduced-motion: reduce) {
             .why-tile { transition: none; }
             .why-tile:hover { transform: none; }
+        }
+        /* Why MonKey v2: smaller numbers, one chart card with groups, multiplier labels */
+        .why-num { font-size: 31px; }
+        .why-charts { padding: 20px 22px 18px; }
+        .why-charts > h3 { font-size: 17px; font-weight: 800; margin-bottom: 4px; }
+        .why-group { padding: 12px 0 10px; }
+        .why-group + .why-group { border-top: 1px solid rgba(255, 255, 255, 0.07); margin-top: 6px; padding-top: 16px; }
+        .why-group h4 { font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-3); margin-bottom: 8px; }
+        .why-row { grid-template-columns: 170px 1fr 92px; }
+        .why-label { white-space: normal; line-height: 1.25; }
+        .why-val { white-space: nowrap; }
+        .why-star { margin-top: 8px; font-size: 12.5px; font-weight: 600; line-height: 1.5; color: var(--text-3); }
+        @media (max-width: 600px) {
+            .why-num { font-size: 25px; }
+            .why-charts { padding: 18px 16px 16px; }
+            .why-row { grid-template-columns: 96px 1fr 74px; }
+            .why-val { font-size: 13.5px; }
+        }
+        @media (max-width: 480px) {
+            .why-num { font-size: 23px; }
+        }
+        .why-tiles + .why-charts { margin-top: 16px; }
+        @media (max-width: 480px) {
+            .why-tile { display: block; }
+            .why-num { margin-bottom: 6px; }
         }
     </style>
 </head>
@@ -1121,8 +1138,8 @@
     <div class="why">
         <div class="why-tiles why-tiles-3">
             <div class="why-tile">
-                <div class="why-num">almost&nbsp;2×</div>
-                <p>more accurate than free LanguageTool for English grammar</p>
+                <div class="why-num">2× more accurate</div>
+                <p>than free LanguageTool for English grammar</p>
             </div>
             <div class="why-tile">
                 <div class="why-num">~10&nbsp;ms</div>
@@ -1134,13 +1151,15 @@
             </div>
         </div>
         <div class="why-charts">
-            <div class="why-chart">
-                <h3>English grammar accuracy (F0.5, higher is better)</h3>
-                <div class="why-row why-me"><span class="why-label"><img src="icon-pro.png" alt="">MonKey</span><span class="why-track"><span class="why-bar" style="width: 81.7%"></span></span><span class="why-val">0.49</span></div>
-                <div class="why-row"><span class="why-label">LanguageTool</span><span class="why-track"><span class="why-bar" style="width: 46.7%"></span></span><span class="why-val">0.28</span></div>
+            <h3>How much more accurate MonKey is*</h3>
+            <div class="why-group">
+                <h4>English</h4>
+                <div class="why-row why-me"><span class="why-label"><img src="icon-pro.png" alt="">MonKey</span><span class="why-track"><span class="why-bar" style="width: 80.0%"></span></span><span class="why-val"></span></div>
+                <div class="why-row"><span class="why-label">LanguageTool</span><span class="why-track"><span class="why-bar" style="width: 40.0%"></span></span><span class="why-val">2×</span></div>
             </div>
+            <p class="why-star">* Accuracy — how many mistakes are found and fixed correctly, with extra weight on never breaking correct text.</p>
         </div>
-        <p class="why-foot">Measured by us, November 2026. English: CoNLL-14 test, ERRANT F0.5; LanguageTool free version, en-US. Speed: Apple M1 Pro.</p>
+        <p class="why-foot">Measured by us, November 2026: BEA-19, free LanguageTool, Apple M1 Pro.</p>
     </div>
 
     <!-- Pricing -->
