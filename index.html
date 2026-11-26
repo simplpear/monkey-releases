@@ -830,6 +830,152 @@
             .faq h3 { font-size: 16px; }
         }
         .price-once { font-size: 12px; font-weight: 600; color: var(--text-3); }
+
+        /* Why MonKey: measured advantages — stat tiles + comparison bars in the same glass-card language */
+        .why {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 0 24px 64px;
+        }
+        .why-tiles {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+        .why-tile {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(180deg, rgba(165, 43, 196, 0.13), rgba(133, 10, 161, 0.03)), var(--card);
+            border: 1px solid rgba(165, 43, 196, 0.28);
+            border-radius: var(--r-card);
+            padding: 22px 22px 20px;
+            -webkit-backdrop-filter: blur(20px);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+            transition: transform 0.18s var(--ease), border-color 0.18s var(--ease), box-shadow 0.18s var(--ease);
+        }
+        .why-tile:hover {
+            transform: translateY(-3px);
+            border-color: rgba(213, 138, 240, 0.55);
+            box-shadow: 0 0 0 4px rgba(133, 10, 161, 0.10), 0 14px 34px rgba(0, 0, 0, 0.3);
+        }
+        .why-num {
+            font-size: 38px;
+            font-weight: 900;
+            letter-spacing: -0.03em;
+            line-height: 1.1;
+            margin-bottom: 8px;
+            background: linear-gradient(180deg, #ecb8ff, var(--purple-ink) 55%, #b45fd6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .why-tile p {
+            font-size: 14.5px;
+            font-weight: 600;
+            color: var(--text-2);
+            line-height: 1.5;
+        }
+        .why-tiles-3 { grid-template-columns: repeat(3, 1fr); }
+        .why-tiles-3 + .why-charts { margin-top: 16px; }
+        @media (max-width: 720px) { .why-tiles-3 { grid-template-columns: 1fr; } }
+        .why-note {
+            margin: 18px auto 18px;
+            max-width: 560px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-2);
+        }
+        .why-charts {
+            display: grid;
+            gap: 0;
+            background: var(--card);
+            border: 1px solid var(--stroke);
+            border-radius: var(--r-card);
+            -webkit-backdrop-filter: blur(20px);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+        }
+        .why-chart { padding: 20px 22px 22px; }
+        .why-chart + .why-chart { border-top: 1px solid rgba(255, 255, 255, 0.07); }
+        .why-chart h3 {
+            font-size: 16px;
+            font-weight: 800;
+            margin-bottom: 14px;
+            line-height: 1.35;
+        }
+        .why-row {
+            display: grid;
+            grid-template-columns: 124px 1fr 44px;
+            align-items: center;
+            gap: 12px;
+            padding: 5px 0;
+        }
+        .why-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-2);
+            white-space: nowrap;
+        }
+        .why-label img { width: 22px; height: 22px; border-radius: 6px; }
+        .why-me .why-label { color: var(--text); font-weight: 800; }
+        .why-track {
+            height: 14px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.06);
+            overflow: hidden;
+        }
+        .why-bar {
+            display: block;
+            height: 100%;
+            min-width: 8px;
+            border-radius: 999px;
+            background: linear-gradient(180deg, #8d8594, #6c6572);
+        }
+        .why-me .why-bar {
+            background: var(--grad-purple);
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22), 0 0 14px rgba(165, 43, 196, 0.45);
+        }
+        .why-val {
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--text-2);
+            text-align: right;
+            font-variant-numeric: tabular-nums;
+        }
+        .why-me .why-val { color: var(--purple-ink); }
+        .why-foot {
+            margin: 16px auto 0;
+            max-width: 640px;
+            text-align: center;
+            font-size: 12px;
+            font-weight: 600;
+            line-height: 1.6;
+            color: var(--text-3);
+        }
+        @media (max-width: 600px) {
+            .why { padding-left: 16px; padding-right: 16px; }
+            .why-tiles { gap: 12px; }
+            .why-tile { padding: 18px 16px 16px; }
+            .why-num { font-size: 30px; }
+            .why-tile p { font-size: 13.5px; }
+            .why-chart { padding: 18px 16px 20px; }
+            .why-row { grid-template-columns: 104px 1fr 38px; gap: 10px; }
+            .why-label { font-size: 13px; }
+        }
+        @media (max-width: 480px) {
+            .why-tiles { grid-template-columns: 1fr; }
+            .why-tile { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 14px; }
+            .why-num { font-size: 28px; margin-bottom: 0; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .why-tile { transition: none; }
+            .why-tile:hover { transform: none; }
+        }
     </style>
 </head>
 <body>
@@ -964,6 +1110,37 @@
             <h3>Context-Aware</h3>
             <p>MonKey tracks sentence context and learns from your corrections. The more you use it, the smarter it gets &mdash; fewer unnecessary fixes, more accurate layout detection.</p>
         </div>
+    </div>
+
+    <!-- Why MonKey (measured) -->
+    <div class="section-title">
+        <h2>Why MonKey</h2>
+        <p>We measured it. Everything runs on your Mac, no cloud.</p>
+    </div>
+
+    <div class="why">
+        <div class="why-tiles why-tiles-3">
+            <div class="why-tile">
+                <div class="why-num">almost&nbsp;2×</div>
+                <p>more accurate than free LanguageTool for English grammar</p>
+            </div>
+            <div class="why-tile">
+                <div class="why-num">~10&nbsp;ms</div>
+                <p>per sentence, offline, on your Mac</p>
+            </div>
+            <div class="why-tile">
+                <div class="why-num">Offline</div>
+                <p>Grammar, translation and AI run on your Mac. Your text never leaves it.</p>
+            </div>
+        </div>
+        <div class="why-charts">
+            <div class="why-chart">
+                <h3>English grammar accuracy (F0.5, higher is better)</h3>
+                <div class="why-row why-me"><span class="why-label"><img src="icon-pro.png" alt="">MonKey</span><span class="why-track"><span class="why-bar" style="width: 81.7%"></span></span><span class="why-val">0.49</span></div>
+                <div class="why-row"><span class="why-label">LanguageTool</span><span class="why-track"><span class="why-bar" style="width: 46.7%"></span></span><span class="why-val">0.28</span></div>
+            </div>
+        </div>
+        <p class="why-foot">Measured by us, November 2026. English: CoNLL-14 test, ERRANT F0.5; LanguageTool free version, en-US. Speed: Apple M1 Pro.</p>
     </div>
 
     <!-- Pricing -->
