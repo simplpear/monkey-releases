@@ -995,6 +995,26 @@
             .why-tile { display: block; }
             .why-num { margin-bottom: 6px; }
         }
+        /* Why MonKey: compact "no cloud, no subscription" comparison */
+        .why-cmp { margin-top: 16px; padding: 18px 22px 14px; background: var(--card); border: 1px solid var(--stroke); border-radius: var(--r-card); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22); }
+        .why-cmp > h3 { font-size: 17px; font-weight: 800; margin-bottom: 10px; }
+        .why-cmp-row { display: grid; grid-template-columns: 150px 1fr 1fr; gap: 10px; align-items: center; padding: 9px 0; font-size: 14px; font-weight: 700; color: var(--text-2); }
+        .why-cmp-row + .why-cmp-row { border-top: 1px solid rgba(255, 255, 255, 0.07); }
+        .why-cmp-head { padding-top: 0; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-3); }
+        .why-cmp-row .why-label img { width: 22px; height: 22px; border-radius: 6px; }
+        .why-cmp .why-me { color: var(--text); }
+        .why-ok, .why-no { display: inline-flex; align-items: center; gap: 7px; }
+        .why-ok::before, .why-no::before { content: ""; flex: 0 0 auto; width: 18px; height: 18px; border-radius: 6px; background-position: center; background-repeat: no-repeat; background-size: 11px; }
+        .why-ok { color: var(--text); }
+        .why-ok::before { background-color: #2fb36b; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E"); }
+        .why-no::before { background-color: rgba(255, 255, 255, 0.14); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23bbb' stroke-width='3.4' stroke-linecap='round'%3E%3Cpath d='M7 7l10 10M17 7L7 17'/%3E%3C/svg%3E"); }
+        @media (max-width: 600px) {
+            .why-cmp { padding: 16px 16px 10px; }
+            .why-cmp-row { grid-template-columns: 112px 1fr 1fr; gap: 8px; font-size: 12.5px; }
+            .why-cmp-row .why-label { font-size: 12.5px; gap: 6px; }
+            .why-cmp-row .why-label img { width: 18px; height: 18px; border-radius: 5px; }
+            .why-ok::before, .why-no::before { width: 16px; height: 16px; background-size: 10px; }
+        }
     </style>
 </head>
 <body>
@@ -1159,6 +1179,13 @@
                 <div class="why-row"><span class="why-label"><img src="languagetool.png" alt="">LanguageTool</span><span class="why-track"><span class="why-bar" style="width: 24%"></span></span><span class="why-val">24%</span></div>
             </div>
             <p class="why-star">* Accuracy — how many mistakes are found and fixed correctly, with extra weight on never breaking correct text. Measured by us, November 2026: BEA-19, free LanguageTool, Apple M1 Pro.</p>
+        </div>
+        <div class="why-cmp">
+            <h3>No cloud, no subscription</h3>
+            <div class="why-cmp-row why-cmp-head"><span></span><span>Your text</span><span>Payment</span></div>
+            <div class="why-cmp-row why-me"><span class="why-label"><img src="icon-pro.png" alt="">MonKey</span><span class="why-ok">stays on your Mac</span><span class="why-ok">one-time purchase</span></div>
+            <div class="why-cmp-row"><span class="why-label"><img src="grammarly.png" alt="">Grammarly</span><span class="why-no">sent to their servers</span><span class="why-no">Pro subscription</span></div>
+            <div class="why-cmp-row"><span class="why-label"><img src="languagetool.png" alt="">LanguageTool</span><span class="why-no">sent to their servers</span><span class="why-no">Premium subscription</span></div>
         </div>
     </div>
 
